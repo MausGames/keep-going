@@ -106,7 +106,8 @@ APP.Init = function()
 
     g_pWooshSound = new windSound().Load("data/sounds/woosh.wav");
     g_pDeathSound = new windSound().Load("data/sounds/death.wav");
-    g_pWooshSound.SetVolume(0.5);
+    g_pWooshSound.SetVolume(0.35);
+    g_pDeathSound.SetVolume(0.8);
 
     vec3.set(WIND.g_vCamPosition,    0.0, 0.0, 45.0);
     vec3.set(WIND.g_vCamTarget,      0.0, 0.0, 0.0);
@@ -116,6 +117,7 @@ APP.Init = function()
     {
         this.Play();
     });
+    WIND.g_pAudioStream.volume = 0.5;
     WIND.g_pAudioStream.Play();
 };
 
