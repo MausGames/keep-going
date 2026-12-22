@@ -38,6 +38,7 @@ constructor()
 
     this.m_sText        = "";
     this.m_vHoleData    = vec3.fromValues(0.001, 0.001, HOLE_SIZE_MAX);
+    this.m_fSpeed       = 1.0;
 }
 
 
@@ -54,6 +55,9 @@ Render()
 // ****************************************************************
 Move()
 {
+    const fMove = WIND.g_fTotalTime * this.m_fSpeed * 0.008;
+    vec2.set(this.m_vTexOffset, (fMove * -this.m_vHoleData[1]) % 2.0, (fMove * this.m_vHoleData[0]) % 2.0);
+
     super.Move();
 }
 

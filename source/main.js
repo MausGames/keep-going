@@ -96,6 +96,8 @@ APP.Init = function()
     g_apFloor[0].m_vHoleData[0] =  HOLE_DIST;
     g_apFloor[1].m_vHoleData[0] = -HOLE_DIST;
 
+    g_apFloor[0].m_fSpeed = 0.5;
+
     g_apFloor[0].SetText("KEEP", "GOING");
 
     g_pMenuThanks  = document.getElementById("text-thanks");
@@ -359,6 +361,8 @@ function FallDown()
 
     g_apFloor[g_iCurFloor2].m_vHoleData[0] *= HOLE_DIST;
     g_apFloor[g_iCurFloor2].m_vHoleData[1] *= HOLE_DIST;
+
+    g_apFloor[g_iCurFloor2].m_fSpeed = 1.0;
 
     for(let i = 0; i < NUM_ENEMIES; ++i) g_apEnemy[i].m_bActive = false;
 

@@ -22,15 +22,16 @@ RES.CFloor.s_aiIndexData =
 [0, 2, 1, 1, 2, 3];
 
 RES.CFloor.s_sVertexShader =
-"varying highp   vec3 v_v3Relative;"                                +
-"varying mediump vec2 v_v2TexCoord;"                                +
-""                                                                  +
-"void main()"                                                       +
-"{"                                                                 +
-"    v_v3Relative = (u_m4ModelView * vec4(a_v3Position, 1.0)).xyz;" +
-"    v_v2TexCoord = a_v3Position.xy * 8.0 + 0.5;"                   +
-""                                                                  +
-"    gl_Position = u_m4ModelViewProj * vec4(a_v3Position, 1.0);"    +
+"varying highp   vec3 v_v3Relative;"                                   +
+"varying mediump vec4 v_v4TexCoord;"                                   +
+""                                                                     +
+"void main()"                                                          +
+"{"                                                                    +
+"    v_v3Relative    = (u_m4ModelView * vec4(a_v3Position, 1.0)).xyz;" +
+"    v_v4TexCoord.xy = a_v3Position.xy * 8.0 + 0.5 + u_v2TexOffset;"   +
+"    v_v4TexCoord.zw = a_v3Position.xy * 6.0 + 0.0 - u_v2TexOffset;"   +
+""                                                                     +
+"    gl_Position = u_m4ModelViewProj * vec4(a_v3Position, 1.0);"       +
 "}";
 
 RES.CFloor.s_sFragmentShader =
@@ -38,15 +39,17 @@ RES.CFloor.s_sFragmentShader =
 "uniform mediump vec3      u_v3HoleData;"                                                                                                  +
 ""                                                                                                                                         +
 "varying highp   vec3 v_v3Relative;"                                                                                                       +
-"varying mediump vec2 v_v2TexCoord;"                                                                                                       +
+"varying mediump vec4 v_v4TexCoord;"                                                                                                       +
 ""                                                                                                                                         +
 "void main()"                                                                                                                              +
 "{"                                                                                                                                        +
 "    const vec3 v3Camera = vec3(0.0, 0.0, -1.0);"                                                                                          +
 ""                                                                                                                                         +
 "    vec3 v3Texel = vec3(1.0);"                                                                                                            +
-"    if(mod(v_v2TexCoord.x + float(mod(v_v2TexCoord.y, 2.0) < 1.0), 2.0) < 1.0)"                                                           +
-"        v3Texel = texture2D(u_s2Texture, v_v2TexCoord).rgb;"                                                                              +
+"    if(mod(v_v4TexCoord.x + float(mod(v_v4TexCoord.y, 2.0) < 1.0), 2.0) < 1.0)"                                                           +
+"        v3Texel = texture2D(u_s2Texture, v_v4TexCoord.xy).rgb;"                                                                           +
+"    if(mod(v_v4TexCoord.z + float(mod(v_v4TexCoord.w, 2.0) < 1.0), 2.0) < 1.0)"                                                           +
+"        v3Texel = min(v3Texel, texture2D(u_s2Texture, v_v4TexCoord.zw).rgb * 0.4 + 0.6);"                                                 +
 ""                                                                                                                                         +
 "    float v1Intensity  = 1.0;"                                                                                                            +
 "          v1Intensity *= dot(normalize(v_v3Relative), v3Camera);"                                                                         +
